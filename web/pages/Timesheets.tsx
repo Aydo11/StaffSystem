@@ -63,7 +63,7 @@ function MyTimesheet() {
             <div className="kpi"><div className="value">{p.data.cost_estimate === null ? '—' : money(p.data.cost_estimate)}</div><div className="label">Cost estimate</div><div className="explain">{p.data.cost_note}</div></div>
           </div>
           {worked.length === 0 ? <Empty>No approved time in this period.</Empty> : (
-            <div className="table-wrap"><table>
+            <div className="table-wrap stack"><table>
               <caption className="sr-only">Approved time by day</caption>
               <thead><tr><th>Day</th><th className="num">Visits</th><th className="num">Other time</th><th>Rate</th><th className="num">Estimate</th></tr></thead>
               <tbody>{worked.map((d: any) => <tr key={d.day}><td>{fmtDay(d.day)}</td><td className="num">{fmtMinutes(d.visit_minutes)}</td><td className="num">{fmtMinutes(d.other_minutes)}</td><td>{d.amount ? `${money(d.amount)} ${label(d.rate_type).toLowerCase()}` : 'No rate'}</td><td className="num">{money(d.cost)}</td></tr>)}</tbody>
@@ -116,7 +116,7 @@ function History({ mine, onReturn }: { mine?: boolean; onReturn?: (t: any) => vo
   if (list.loading && !list.data) return <Skeleton />;
   if (!rows.length) return <Empty>No timesheets yet.</Empty>;
   return (
-    <div className="table-wrap"><table>
+    <div className="table-wrap stack"><table>
       <thead><tr><th>Period</th><th>Company</th><th className="num">Submitted</th><th className="num">Approved</th><th className="num">Estimate</th><th>Status</th></tr></thead>
       <tbody>{rows.map((t) => <tr key={t.id}><td>{fmtDate(t.period_start)} – {fmtDate(t.period_end)}<div className="muted small">{t.job_title}</div></td><td><CompanyBadge code={t.company_code} name={t.company_name} /></td><td className="num">{fmtHours(t.submitted_minutes)}</td><td className="num">{t.approved_minutes === null ? '—' : fmtHours(t.approved_minutes)}</td><td className="num">{money(t.cost_estimate)}</td><td><Status s={t.status} />{t.decision_note && <div className="muted small">{t.decision_note}</div>}{onReturn && t.status === 'approved' && t.person_id !== hub.me.person.id && hub.can('timesheets.approve', t.company_id) && <div><Button variant="ghost" onClick={() => onReturn(t)}>Return<span className="sr-only"> timesheet for {t.person_name}</span></Button></div>}</td></tr>)}</tbody>
     </table></div>
@@ -174,7 +174,7 @@ export function Workload() {
       </div>
       {d.error && <LoadError error={d.error} />}
       {d.loading && !d.data ? <Skeleton /> : (d.data ?? []).length === 0 ? <Empty>No current roles in view.</Empty> : (
-        <div className="table-wrap"><table>
+        <div className="table-wrap stack"><table>
           <caption className="sr-only">Hours by role</caption>
           <thead><tr><th>Person</th><th>Company</th><th className="num">Contracted</th><th className="num">Leave</th><th className="num">Available</th><th className="num">Planned</th><th className="num">Recorded</th><th className="num">Approved</th><th>Planned vs available</th></tr></thead>
           <tbody>{d.data!.map((r) => {

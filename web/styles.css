@@ -1265,3 +1265,23 @@ svg.ok { color: var(--ok); }
 @media (min-width: 701px) {
   .prop-tabs .tabs { flex-wrap: wrap; overflow: visible; }
 }
+
+/* ── UI polish (7 Dec 2026, owner request) ── */
+/* Page titles take focus after navigation for screen readers; no ring for that programmatic focus. */
+h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; box-shadow: none; }
+/* Section tabs wrap onto a second line instead of hiding off the edge. */
+.tabs { flex-wrap: wrap; overflow-x: visible; }
+@media (max-width: 700px) {
+  .tabs button { flex: 1 1 auto; white-space: normal; text-align: center; line-height: 1.25; }
+}
+/* "More" on phones: a two-column grid of tiles, grouped, so everything fits on a screen or two. */
+.more-group + .more-group { margin-top: var(--s3); }
+.more-head { margin: 0 0 var(--s2); font-size: .75rem; font-weight: 700; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.more-tile { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); font-weight: 600; font-size: .92rem; line-height: 1.2; text-decoration: none; }
+.more-tile:hover { border-color: var(--teal); background: #f3faf8; }
+.more-tile svg { flex: none; color: var(--teal-text, #0A6B61); }
+.more-badge { margin-left: auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--danger); color: #fff; font-size: .75rem; display: inline-grid; place-items: center; }
+/* Bottom bar: a count on More when something needs review. */
+.nav-icon { position: relative; display: inline-flex; }
+.nav-dot { position: absolute; top: -6px; right: -12px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: .65rem; font-weight: 700; display: grid; place-items: center; line-height: 1; }

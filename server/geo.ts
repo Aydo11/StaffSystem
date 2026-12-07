@@ -30,7 +30,7 @@ export const setPostcodeLookup = (f: typeof lookup) => { lookup = f; };
 // Pin properties that have no location yet (new ones, or after a postcode change). Failures are retried next run.
 export async function pinProperties(db: Db = pool, limit = 50) {
   if (process.env.NODE_ENV === 'test' && !process.env.GEO_IN_TESTS) return 0;
-  const rows = await q<{ id: string; postcode: string }>('select id, postcode from properties where latitude is null and location_source is null limit $1', [limit], db);
+  const rows = await q<{ id: string; postcode: string }>(`select id, postcode from properties where latitude is null and location_source is null and trim(postcode) <> '' limit $1`, [limit], db);
   let n = 0;
   for (const p of rows) {
     const ll = await lookup(p.postcode).catch(() => null);

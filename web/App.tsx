@@ -270,7 +270,7 @@ function Shell() {
         <NavLink to="/properties"><Icon name="building" />Properties</NavLink>
         <NavLink to={me.activeVisit ? '/visit' : '/properties?mine=true'}><Icon name={me.activeVisit ? 'clock' : 'play'} />{me.activeVisit ? 'Visit' : 'Start'}</NavLink>
         <NavLink to="/tasks"><Icon name="tasks" />Tasks</NavLink>
-        <a href="#more" onClick={(e) => { e.preventDefault(); setMore(true); }} aria-haspopup="dialog"><Icon name="menu" />More{inboxCount > 0 && <span className="sr-only">, {inboxCount} items need review</span>}</a>
+        <a href="#more" onClick={(e) => { e.preventDefault(); setMore(true); }} aria-haspopup="dialog"><span className="nav-icon"><Icon name="menu" />{inboxCount > 0 && <span className="nav-dot" aria-hidden="true">{inboxCount > 99 ? '99+' : inboxCount}</span>}</span>More{inboxCount > 0 && <span className="sr-only">, {inboxCount} items need review</span>}</a>
       </nav>
       {more && <MoreSheet onClose={() => setMore(false)} isAdmin={isAdmin} inboxCount={inboxCount} />}
       {palette && <Palette onClose={() => setPalette(false)} />}
@@ -347,9 +347,9 @@ function MoreSheet({ onClose, isAdmin, inboxCount }: { onClose: () => void; isAd
       <div className="dialog-head"><h2>More</h2><button className="btn ghost icon-btn" onClick={onClose} aria-label="Close"><Icon name="x" /></button></div>
       <div className="dialog-body">
         {navGroups(hub).map(([g, items]) => (
-          <section key={g || 'top'} aria-label={g || 'Main'}>
-            {g && <h3 className="small muted" style={{ margin: '16px 0 8px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>{g}</h3>}
-            {items.map((n) => <Link key={n.to} to={n.to} className="btn secondary block" style={{ marginBottom: 8, justifyContent: 'flex-start' }}><Icon name={n.icon} />{n.label}{n.to === '/inbox' && inboxCount > 0 && ` (${inboxCount})`}</Link>)}
+          <section key={g || 'top'} aria-label={g || 'Main'} className="more-group">
+            {g && <h3 className="more-head">{g}</h3>}
+            <div className="more-grid">{items.map((n) => <Link key={n.to} to={n.to} className="more-tile" onClick={onClose}><Icon name={n.icon} /><span>{n.label}</span>{n.to === '/inbox' && inboxCount > 0 && <span className="more-badge">{inboxCount}</span>}</Link>)}</div>
           </section>
         ))}
         {sel?.support_system_url && <a className="btn secondary block" style={{ marginBottom: 8, justifyContent: 'flex-start' }} href={sel.support_system_url} target="_blank" rel="noopener noreferrer"><Icon name="link" />Open Support System</a>}

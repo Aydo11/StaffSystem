@@ -263,7 +263,7 @@ function Reports({ cases }: { cases: any[] }) {
         </section>
         <section className="card cmp-wide" aria-labelledby="dep-h"><h2 id="dep-h">Department performance</h2>
           {depts.length === 0 ? <Empty>No complaints in this period.</Empty> : (
-            <div className="table-wrap"><table>
+            <div className="table-wrap stack"><table>
               <thead><tr><th scope="col">Department</th><th scope="col" className="num">Total</th><th scope="col" className="num">Open</th><th scope="col" className="num">Overdue</th><th scope="col" className="num">Avg days</th><th scope="col" className="num">On time</th></tr></thead>
               <tbody>{depts.map((r) => <tr key={r.k}><td><strong>{r.t}</strong></td><td className="num">{r.total}</td><td className="num">{r.open}</td><td className="num">{r.overdue}</td><td className="num">{r.avg ?? '—'}</td><td className="num">{r.onTime == null ? '—' : `${r.onTime}%`}</td></tr>)}</tbody>
             </table></div>

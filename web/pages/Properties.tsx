@@ -79,7 +79,7 @@ export function Properties() {
           ))}
         </ul>
       ) : (
-        <div className="table-wrap"><table>
+        <div className="table-wrap stack"><table>
           <thead><tr><th>Property</th><th>Company</th><th>Status</th><th>Managing agent</th><th>Manager</th><th>Next visit</th><th className="num">Open tasks</th><th className="num">Approved this month</th></tr></thead>
           <tbody>{rows.map((p) => (
             <tr key={p.id}><td><Link to={`/properties/${p.id}`}>{p.name}</Link><div className="muted small">{p.ref} · {p.postcode}</div></td><td><CompanyBadge code={p.company_code} name={p.company_name} /></td><td><Status s={p.status} /></td><td>{p.managing_agent ?? '—'}</td><td>{p.manager_name ?? '—'}</td><td>{p.next_visit ? fmtDateTime(p.next_visit) : '—'}</td><td className="num">{p.open_tasks}</td><td className="num">{fmtMinutes(p.approved_minutes_month)}</td></tr>

@@ -74,7 +74,7 @@ export function VoidsPage() {
         <section className="card" aria-labelledby="vd-props-h">
           <h2 id="vd-props-h">Properties</h2>
           {properties.length === 0 ? <Empty>You have no properties to manage here. Ask an administrator if you think you should.</Empty> : (
-            <div className="table-wrap"><table>
+            <div className="table-wrap stack"><table>
               <caption className="sr-only">Rooms and voids by property</caption>
               <thead><tr><th scope="col">Property</th><th scope="col">Organisation</th><th scope="col">Total rooms</th><th scope="col">Voids now</th></tr></thead>
               <tbody>{properties.map((p: any) => <tr key={p.id}>

@@ -29,7 +29,7 @@ export function Tasks() {
       <ErrorSummary error={move.error} />
       {list.error && <LoadError error={list.error} retry={list.reload} />}
       {list.loading && !list.data ? <Skeleton lines={6} /> : rows.length === 0 ? <Empty>No tasks here.</Empty> : view === 'list' ? (
-        <div className="table-wrap"><table>
+        <div className="table-wrap stack"><table>
           <thead><tr><th>Task</th><th>Company</th><th>Owner</th><th>Due</th><th>Priority</th><th>Status</th></tr></thead>
           <tbody>{rows.map((t) => (
             <tr key={t.id}>

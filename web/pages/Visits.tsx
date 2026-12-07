@@ -389,7 +389,7 @@ export function VisitDetail() {
       {corrections.length > 0 && (
         <section className="card" aria-labelledby="corr-h" style={{ marginTop: 16 }}>
           <h2 id="corr-h">Correction history</h2>
-          <div className="table-wrap"><table>
+          <div className="table-wrap stack"><table>
             <thead><tr><th>Requested</th><th>Original</th><th>Proposed</th><th>Reason</th><th>Outcome</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{corrections.map((c: any) => (
               <tr key={c.id}>
@@ -486,7 +486,7 @@ export function Attendance() {
           </div>
           {list.error && <LoadError error={list.error} retry={list.reload} />}
           {list.loading && !list.data ? <Skeleton /> : rows.length === 0 && missed.length === 0 ? <Empty>No visits in this period.</Empty> : (
-            <div className="table-wrap"><table>
+            <div className="table-wrap stack"><table>
               <caption className="sr-only">Visits for {title}</caption>
               <thead><tr><th>When</th>{team && <th>Who</th>}<th>Property</th><th>Company</th><th className="num">Duration</th><th>Status</th></tr></thead>
               <tbody>
@@ -533,7 +533,7 @@ function Heatmap({ year, data, loading, onPick }: { year: string; data: any[] | 
       <div className="legend" aria-hidden="true">Less <span className="h0" /><span className="h1" /><span className="h2" /><span className="h3" /><span className="h4" /> More</div>
       <details style={{ marginTop: 16 }}>
         <summary>Show as a table ({active.length} days with visits)</summary>
-        <div className="table-wrap" style={{ marginTop: 8 }}><table>
+        <div className="table-wrap stack" style={{ marginTop: 8 }}><table>
           <thead><tr><th>Date</th><th className="num">Visits</th><th className="num">Recorded</th><th className="num">Approved</th></tr></thead>
           <tbody>{active.map((d) => <tr key={d.day}><td><button type="button" className="btn ghost" onClick={() => onPick(d.day)}>{fmtDate(d.day)}</button></td><td className="num">{d.visits}</td><td className="num">{fmtMinutes(d.recorded_minutes)}</td><td className="num">{fmtMinutes(d.approved_minutes)}</td></tr>)}</tbody>
         </table></div>

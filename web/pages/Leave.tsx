@@ -27,7 +27,7 @@ export function LeavePage() {
         {tab === 'mine' && (mine.length ? <ul className="list">{mine.map((l: any) => <MyLeave key={l.id} l={l} reload={d.reload} />)}</ul> : <Empty>You have no leave recorded.</Empty>)}
         {tab === 'decide' && (toDecide.length ? toDecide.map((l: any) => <Decide key={l.id} l={l} reload={d.reload} />) : <Empty>Nothing waiting for a decision.</Empty>)}
         {tab === 'team' && (upcoming.length ? (
-          <div className="table-wrap"><table><thead><tr><th>Who</th><th>When</th><th>Type</th><th>Status</th></tr></thead>
+          <div className="table-wrap stack"><table><thead><tr><th>Who</th><th>When</th><th>Type</th><th>Status</th></tr></thead>
             <tbody>{upcoming.map((l: any) => <tr key={l.id}><td>{l.person_name} <CompanyBadge code={l.company_code} name={l.company_name} /></td><td>{range(l)} <span className="small muted">({days(l)})</span></td><td>{kindLabel(l.kind)}</td><td><Status s={l.status} /></td></tr>)}</tbody></table></div>
         ) : <Empty>No upcoming leave.</Empty>)}
       </div>

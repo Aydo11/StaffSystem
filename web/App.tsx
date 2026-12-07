@@ -123,6 +123,20 @@ function Shell() {
   const { me, company, setCompany } = hub;
   const loc = useLocation();
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('hub.nav') === 'collapsed'; } catch { return false; } });
+  // Sidebar groups can be folded away; the choice is kept on this device. The group holding the current page always shows.
+  const [folded, setFolded] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem('hub.navfold') ?? '[]'); } catch { return []; } });
+  const toggleGroup = (g: string) => setFolded((f) => { const n = f.includes(g) ? f.filter((x) => x !== g) : [...f, g]; try { localStorage.setItem('hub.navfold', JSON.stringify(n)); } catch { /* ignore */ } return n; });
+  // Phone tables (.table-wrap.stack) show as cards; each cell is labelled with its column heading.
+  useEffect(() => {
+    const label = () => document.querySelectorAll('.stack table').forEach((t) => {
+      const h = [...t.querySelectorAll('thead th')].map((x) => x.textContent?.trim() ?? '');
+      t.querySelectorAll('tbody tr').forEach((r) => [...r.children].forEach((c, i) => { const e = c as HTMLElement; if (h[i] && e.dataset.label !== h[i]) e.dataset.label = h[i]; }));
+    });
+    label();
+    const mo = new MutationObserver(label);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
   const [compact, setCompact] = useState(() => { try { return localStorage.getItem('hub.density') === 'compact'; } catch { return false; } });
   const toggleDensity = () => setCompact((value) => { try { localStorage.setItem('hub.density', value ? 'comfortable' : 'compact'); } catch { /* optional preference */ } return !value; });
   const [palette, setPalette] = useState(false);
@@ -159,8 +173,9 @@ function Shell() {
         <nav aria-label="Primary">
           {navGroups(hub).map(([g, items]) => (
             <div key={g || 'top'} className="nav-group" role={g ? 'group' : undefined} aria-label={g || undefined}>
-              {g && <div className="nav-section" aria-hidden="true">{g}</div>}
-              {items.map((n) => (
+              {g && !collapsed && (() => { const here = items.some((n) => loc.pathname.startsWith(n.to)); const open = here || !folded.includes(g);
+                return <button type="button" className="nav-section nav-fold" aria-expanded={open} disabled={here} onClick={() => toggleGroup(g)}>{g}<Icon name="chevron" /></button>; })()}
+              {(collapsed || !g || !folded.includes(g) || items.some((n) => loc.pathname.startsWith(n.to))) && items.map((n) => (
                 <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav-link" title={collapsed ? n.label : undefined}>
                   <Icon name={n.icon} /><span className="nav-label">{n.label}</span>{n.to === '/inbox' && inboxCount > 0 && <span className="count" aria-label={`${inboxCount} items`}>{inboxCount}</span>}
                 </NavLink>

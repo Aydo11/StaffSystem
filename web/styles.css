@@ -1285,3 +1285,27 @@ h1[tabindex='-1']:focus, h2[tabindex='-1']:focus { outline: none; box-shadow: no
 /* Bottom bar: a count on More when something needs review. */
 .nav-icon { position: relative; display: inline-flex; }
 .nav-dot { position: absolute; top: -6px; right: -12px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: .65rem; font-weight: 700; display: grid; place-items: center; line-height: 1; }
+/* Phones: list tables become cards, each value with its column name (labels set in App.tsx). */
+@media (max-width: 700px) {
+  .table-wrap.stack { overflow-x: visible; }
+  .stack table, .stack tbody, .stack tr, .stack td { display: block; width: 100%; }
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack td { display: flex; gap: 12px; align-items: baseline; padding: 3px 0; border: 0; text-align: left; }
+  .stack td.num { justify-content: flex-start; }
+  .stack td::before { content: attr(data-label); flex: 0 0 36%; color: var(--text-2); font-size: .8rem; font-weight: 600; }
+  .stack td:first-child { display: block; font-weight: 600; }
+  .stack td:first-child::before, .stack td:not([data-label])::before, .stack td[data-label='']::before { content: none; }
+  .stack td:empty { display: none; }
+  /* Page headers with several buttons: a tidy two-column grid, the main action full width. */
+  .page-head > .row:has(> :nth-child(3)) { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .page-head > .row:has(> :nth-child(3)) > * { width: 100%; justify-content: center; text-align: center; }
+  .page-head > .row:has(> :nth-child(3)) > .go:first-child { grid-column: 1 / -1; }
+}
+/* Sidebar group headings fold their group away. */
+.nav-fold { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 2 * var(--s3)); background: none; border: 0; font-family: inherit; font-size: 0.75rem; font-weight: inherit; cursor: pointer; padding: 0; text-align: left; }
+.nav-fold svg { width: 14px; height: 14px; transition: transform .2s ease-out; }
+.nav-fold[aria-expanded='false'] svg { transform: rotate(-90deg); }
+.nav-fold:disabled { cursor: default; }
+.nav-fold:disabled svg { opacity: .35; }

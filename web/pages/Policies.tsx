@@ -37,7 +37,7 @@ export function Policies() {
       {d.loading && !d.data ? <Skeleton lines={6} /> : (
         <>
           {published.length === 0 ? <Empty>No published policies yet.</Empty> : (
-            <div className="table-wrap"><table>
+            <div className="table-wrap stack"><table>
               <thead><tr><th>Title</th><th>Company</th><th>Version</th><th>Review by</th><th>You</th></tr></thead>
               <tbody>{published.map((p: any) => { const [s, t] = receiptStatus(p.receipt); return (
                 <tr key={`${p.id}${p.pub_company_id}`}><td><Link to={`/policies/${p.id}?company=${p.pub_company_id}`}>{p.title}</Link><div className="muted small">{label(p.kind)}{p.language !== 'en-GB' && ` · ${p.language}`}</div></td>
@@ -147,7 +147,7 @@ export function PolicyPage() {
       {tab === 'edit' && can.edit && <PolicyEditor p={p} reload={d.reload} />}
       {tab === 'receipts' && company && <Receipts id={id!} company={company} />}
       {tab === 'history' && (
-        <div className="table-wrap"><table>
+        <div className="table-wrap stack"><table>
           <thead><tr><th>Version</th><th>Status</th><th>Effective</th><th>What changed</th><th>Approved for</th></tr></thead>
           <tbody>{versions.map((v: any) => <tr key={v.id}><td><Link to={`/policies/${v.id}${company ? `?company=${company}` : ''}`}>v{v.version}</Link></td><td>{label(v.status)}</td><td>{fmtDate(v.effective_on)}</td><td>{v.revision_summary ?? '—'}</td><td>{(v.publications ?? []).map((x: any) => `${x.company_code} (${fmtDate(x.approved_at)})`).join(', ') || '—'}</td></tr>)}</tbody>
         </table></div>
@@ -204,7 +204,7 @@ function Receipts({ id, company }: { id: string; company: string }) {
         {[['supplied_at', 'Supplied'], ['opened_at', 'Opened'], ['acknowledged_at', 'Acknowledged'], ['explained_at', 'Explained in person']].map(([k, t]) => <div key={k} className="kpi"><div className="value">{n(k)} / {rows.length}</div><div className="label">{t}</div></div>)}
       </div>
       {d.loading && !d.data ? <Skeleton /> : (
-        <div className="table-wrap"><table>
+        <div className="table-wrap stack"><table>
           <thead><tr><th>Person</th><th>Supplied</th><th>Opened</th><th>Acknowledged</th><th>Explained</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{rows.map((r) => <tr key={r.person_id}><td>{r.person_name}<div className="muted small">{r.job_title}</div></td><td>{r.supplied_at ? fmtDate(r.supplied_at) : <span className="muted">Not yet</span>}</td><td>{r.opened_at ? fmtDateTime(r.opened_at) : '—'}</td><td>{r.acknowledged_at ? fmtDateTime(r.acknowledged_at) : '—'}</td><td>{r.explained_at ? <>{fmtDate(r.explained_at)} by {r.explained_by_name}</> : '—'}</td>
             <td>{r.supplied_at && <Button variant="ghost" onClick={() => setWho(r)}>Record explanation<span className="sr-only"> for {r.person_name}</span></Button>}</td></tr>)}</tbody>
